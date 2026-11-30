@@ -39,9 +39,9 @@ const dossierCaps: DossierCaps = {
 
 try {
   writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, dossierCaps));
-  const shotNames = ['1-sail.jpg', '2-port.jpg', '3-battle.jpg', '4-tally.jpg'];
+  const shotNames = ['screenshots/1-sail.jpg', 'screenshots/2-port.jpg', 'screenshots/3-battle.jpg', 'screenshots/4-tally.jpg'];
   const shotSizes = shotNames.map((name) => {
-    const path = join(outputDir, 'screenshots', name);
+    const path = join(outputDir, name);
     return `${name} ${countWithCommas(existsSync(path) ? lstatSync(path).size : -1)} B`;
   });
   console.log(`main.ts: dossier.json written (${countWithCommas(lstatSync(join(outputDir, 'dossier.json')).size)} B); ${shotSizes.join(', ')}`);
